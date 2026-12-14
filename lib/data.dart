@@ -4,7 +4,6 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:http/http.dart' as http;
 import 'models.dart';
 import 'stats.dart';
-import 'shots.dart';
 import 'strings.dart';
 
 /// Content and ranking, shared with the Android app's Firestore database.
@@ -173,7 +172,11 @@ class Repository {
 
   Future<void> removeFromLeaderboard(String uid) => _db.collection('leaderboard').doc(uid).delete();
 
-  static final _grim = RegExp(r'\b(kill|killed|stab|stabbed|shot|shooting|gunman|massacre|murder|bomb|bombing|attack|dead|death|died|war|execut|assassin)', caseSensitive: false);
+  /// Violent crime and terror news is left out. Wars and other history stay.
+  static final _grim = RegExp(
+      r'\b(kill|stab|gunman|gunmen|shooting|shot dead|massacre|murder|bombing|suicide bomb|terror|rape|beheaded)'
+      r'|katliam|katled|cinayet|silahlı saldır|bombalı|intihar saldır|bıçak|terör|tecavüz',
+      caseSensitive: false);
 
   /// Up to three events of this day from Wikipedia; empty when unavailable.
   static Future<List<String>> onThisDay({http.Client? client, DateTime? now}) async {
@@ -195,8 +198,7 @@ class Repository {
           final year = e['year'] as int;
           final text = '${e['text'] ?? ''}'.trim();
           if (text.isEmpty || text.length > 220) continue;
-          // Store images should not show violent news.
-          if (screenshotMode && _grim.hasMatch(text)) continue;
+          if (_grim.hasMatch(text)) continue;
           final era = year < 0 ? (lang == 'tr' ? ' MÖ' : ' BC') : '';
           out.add('${year.abs()}$era  —  $text');
         }
