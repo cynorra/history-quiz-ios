@@ -45,8 +45,10 @@ jobs:
             i=0
             for screen in daily quiz categories explorer; do
               i=$((i+1))
-              SIMCTL_CHILD_SHOT=$screen SIMCTL_CHILD_SHOT_LANG=$lang \
-                xcrun simctl launch "$UDID" com.cynorra.historyapp -AppleLanguages "($lang)"
+              DATA=$(xcrun simctl get_app_container "$UDID" com.cynorra.historyapp data)
+              mkdir -p "$DATA/tmp"
+              printf '%s\n%s\n' "$screen" "$lang" > "$DATA/tmp/shot"
+              xcrun simctl launch "$UDID" com.cynorra.historyapp -AppleLanguages "($lang)"
               sleep 18
               xcrun simctl io "$UDID" screenshot "shots/$lang/$i-$screen.png"
               xcrun simctl terminate "$UDID" com.cynorra.historyapp
