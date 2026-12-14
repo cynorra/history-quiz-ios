@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CLIENT_ID</key>
+	<string>69640058031-6vjms1t7vohn7d75920ej1eu1clb09ll.apps.googleusercontent.com</string>
+	<key>REVERSED_CLIENT_ID</key>
+	<string>com.googleusercontent.apps.69640058031-6vjms1t7vohn7d75920ej1eu1clb09ll</string>
+	<key>ANDROID_CLIENT_ID</key>
+	<string>69640058031-52ulla3irej9jc360bab4rp2g7kndiem.apps.googleusercontent.com</string>
+	<key>API_KEY</key>
+	<string>AIzaSyDMVBqbbJrEaWzCfv70eKt7D1cnNEwKOq0</string>
+	<key>GCM_SENDER_ID</key>
+	<string>69640058031</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>com.cynorra.historyapp</string>
+	<key>PROJECT_ID</key>
+	<string>history-quiz-pro</string>
+	<key>STORAGE_BUCKET</key>
+	<string>history-quiz-pro.firebasestorage.app</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:69640058031:ios:a0e2ea18a4f9117d29505a</string>
+</dict>
+</plist>
