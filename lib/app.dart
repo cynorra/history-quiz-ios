@@ -87,7 +87,8 @@ class _HomeState extends State<Home> {
       (Icons.today_outlined, 'nav_daily', () => DailyScreen(s)),
       (Icons.public, 'nav_categories', () => CategoriesScreen(s)),
       (Icons.emoji_events_outlined, 'nav_leaderboard', () => LeaderboardScreen(s)),
-      (Icons.menu_book_outlined, 'nav_explorer', () => GuideScreen(s)),
+      // The guide's texts exist only in Turkish.
+      if (languageCode == 'tr') (Icons.menu_book_outlined, 'nav_explorer', () => GuideScreen(s)),
       (Icons.person_outline, 'nav_profile', () => ProfileScreen(s)),
     ];
     return Scaffold(

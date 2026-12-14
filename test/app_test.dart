@@ -113,4 +113,16 @@ void main() {
     expect(find.text(t('result_score_format', [100])), findsOneWidget);
     expect(services.stats.score, 100);
   });
+
+  testWidgets('the guide tab is shown only in Turkish', (tester) async {
+    final services = Services(prefs, Stats(prefs), repo, Account(auth: MockFirebaseAuth()));
+    services.language.value = 'en';
+    await tester.pumpWidget(HistoryApp(services));
+    await tester.pump();
+    expect(find.text('Guide'), findsNothing);
+    services.language.value = 'tr';
+    await tester.pumpAndSettle();
+    expect(find.text('Rehber'), findsOneWidget);
+    languageCode = 'en';
+  });
 }
