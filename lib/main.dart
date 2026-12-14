@@ -6,6 +6,7 @@ import 'account.dart';
 import 'ads.dart';
 import 'app.dart';
 import 'data.dart';
+import 'shots.dart';
 import 'stats.dart';
 
 Future<void> main() async {
@@ -13,6 +14,8 @@ Future<void> main() async {
   await Firebase.initializeApp();
   await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
   final prefs = await SharedPreferences.getInstance();
-  runApp(HistoryApp(Services(prefs, Stats(prefs), Repository(), Account())));
-  WidgetsBinding.instance.addPostFrameCallback((_) => Ads.initialize());
+  final services = Services(prefs, Stats(prefs), Repository(), Account());
+  if (shotLanguage.isNotEmpty) services.language.value = shotLanguage;
+  runApp(HistoryApp(services));
+  if (!screenshotMode) WidgetsBinding.instance.addPostFrameCallback((_) => Ads.initialize());
 }

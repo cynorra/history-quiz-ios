@@ -8,6 +8,8 @@ import 'screens/daily.dart';
 import 'screens/guide.dart';
 import 'screens/leaderboard.dart';
 import 'screens/profile.dart';
+import 'screens/quiz.dart';
+import 'shots.dart';
 import 'stats.dart';
 import 'strings.dart';
 import 'theme.dart';
@@ -67,7 +69,16 @@ class Home extends StatefulWidget {
 }
 
 class _HomeState extends State<Home> {
-  int _tab = 0;
+  int _tab = const {'categories': 1, 'explorer': 3, 'profile': 4}[shot] ?? 0;
+
+  @override
+  void initState() {
+    super.initState();
+    if (shot == 'quiz') {
+      WidgetsBinding.instance.addPostFrameCallback((_) => Navigator.of(context)
+          .push(MaterialPageRoute(builder: (_) => QuizScreen(widget.services, 'GLOBAL'))));
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
