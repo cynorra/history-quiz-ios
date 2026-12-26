@@ -34,6 +34,7 @@ const Map<String, List<String>> _strings = {
   'score_label': ['{1} pts', '{1} puan'],
   'question_number': ['Question {1} / {2}', 'Soru {1} / {2}'],
   'hint_button': ['Hint', 'İpucu'],
+  'ad_not_ready': ['The ad is not ready yet, please try again shortly.', 'Reklam henüz hazır değil, biraz sonra tekrar dene.'],
   'hint_applied': ['Two wrong answers removed', 'İki yanlış şık elendi'],
   'finish_quiz': ['Finish', 'Bitir'],
   'quiz_loading': ['Loading...', 'Yükleniyor...'],

@@ -105,7 +105,9 @@ class _QuizScreenState extends State<QuizScreen> {
     _timer?.cancel();
     final index = _index;
     setState(() => _hintUsed = true);
-    await Ads.showRewarded(() {
+    var earned = false;
+    final shown = await Ads.showRewarded(() {
+      earned = true;
       if (!mounted || _index != index) return;
       final wrong = [
         for (var i = 0; i < _question.options.length; i++)
@@ -113,6 +115,12 @@ class _QuizScreenState extends State<QuizScreen> {
       ]..shuffle();
       setState(() => _removed = wrong.take(2).toSet());
     });
+    if (mounted && _index == index && !earned) {
+      setState(() => _hintUsed = false);
+      if (!shown) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(t('ad_not_ready'))));
+      }
+    }
     if (mounted && _index == index && _picked == null && !_finished) _startTimer();
   }
 

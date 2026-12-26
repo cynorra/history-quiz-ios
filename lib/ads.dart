@@ -73,19 +73,18 @@ class Ads {
 
   /// Runs [onReward] after a rewarded ad, or at once when none is available.
   /// The future completes when the ad is gone, so the caller can pause its timer.
-  static Future<void> showRewarded(VoidCallback onReward) {
+  static Future<bool> showRewarded(VoidCallback onReward) {
     final ad = _rewarded;
     _rewarded = null;
     if (ad == null) {
       if (ready.value) _loadRewarded();
-      onReward();
-      return Future.value();
+      return Future.value(false);
     }
-    final closed = Completer<void>();
+    final closed = Completer<bool>();
     void finish(RewardedAd a) {
       a.dispose();
       _loadRewarded();
-      if (!closed.isCompleted) closed.complete();
+      if (!closed.isCompleted) closed.complete(true);
     }
 
     ad.fullScreenContentCallback = FullScreenContentCallback(
