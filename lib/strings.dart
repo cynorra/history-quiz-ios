@@ -81,6 +81,8 @@ const Map<String, List<String>> _strings = {
   'invite_share_button': ['Invite a friend', 'Arkadaşını davet et'],
   'invite_share_message_format': ['Think you know history? Challenge me on History Quiz Pro! My total score: {1}.\n{2}', 'Tarih bildiğini düşünüyor musun? History Quiz Pro\'da bana meydan oku! Toplam puanım: {1}.\n{2}'],
   'network_offline_fallback': ['Internet connection unavailable. Displaying local data.', 'İnternet bağlantısı kurulamadı, yerel skorlar ve veriler gösteriliyor.'],
+  'contact': ['Contact support', 'Destek ile iletişim'],
+  'ad_privacy': ['Ad privacy choices', 'Reklam gizlilik tercihleri'],
   'privacy_policy_button': ['Privacy policy', 'Gizlilik politikası ve KVKK'],
   'delete_account_button': ['Delete my account and data', 'Hesabımı ve verilerimi sil'],
   'delete_account_confirm_title': ['Delete Account & Reset Data?', 'Hesap ve Verileri Sil?'],

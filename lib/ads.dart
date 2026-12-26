@@ -9,6 +9,7 @@ const _rewardedId = 'ca-app-pub-4674211063760769/9935214545';
 /// AdMob banner, interstitial after a quiz and rewarded hint.
 class Ads {
   static final ready = ValueNotifier(false);
+  static bool privacyOptionsRequired = false;
   static InterstitialAd? _interstitial;
   static RewardedAd? _rewarded;
 
@@ -25,6 +26,8 @@ class Ads {
         (_) => done.complete(),
       );
       await done.future;
+      privacyOptionsRequired = await ConsentInformation.instance.getPrivacyOptionsRequirementStatus() ==
+          PrivacyOptionsRequirementStatus.required;
       await MobileAds.instance.initialize();
       ready.value = true;
       _loadInterstitial();
@@ -33,6 +36,8 @@ class Ads {
       debugPrint('Ads unavailable: $e');
     }
   }
+
+  static void showPrivacyOptions() => ConsentForm.showPrivacyOptionsForm((_) {});
 
   static void _loadInterstitial() => InterstitialAd.load(
       adUnitId: _interstitialId,

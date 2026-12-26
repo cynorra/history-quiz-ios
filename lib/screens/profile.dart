@@ -4,6 +4,7 @@ import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../app.dart';
 import '../feedback.dart';
+import '../ads.dart';
 import '../links.dart';
 import '../reminders.dart';
 import '../stats.dart';
@@ -198,6 +199,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
             _row(Icons.ios_share, t('invite_share_button'), _invite),
             _row(Icons.privacy_tip_outlined, t('privacy_policy_button'),
                 () => launchUrl(Uri.parse(privacyUrl), mode: LaunchMode.externalApplication)),
+            if (Ads.privacyOptionsRequired) _row(Icons.tune, t('ad_privacy'), Ads.showPrivacyOptions),
+            _row(Icons.mail_outline, t('contact'), () => launchUrl(Uri(scheme: 'mailto', path: supportEmail, query: 'subject=History%20Quiz'))),
             if (user != null) _row(Icons.delete_outline, t('delete_account_button'), _delete),
           ]);
         },
